@@ -1,0 +1,17 @@
+Bug and limitation notes: confest.py
+
+Confirmed bugs
+--------------
+No reproducible bug was confirmed in the current script during source review and mocked checks. The checks exercised successful results, an automated-traffic challenge, a wait timeout, and driver cleanup. No live Google browser run was performed.
+
+Risks to monitor
+----------------
+1. Google may change its result markup. If the "#search a h3" selector no longer matches, the script will time out waiting for results and report an error.
+
+2. Challenge detection relies on the "/sorry/" URL path and a short list of English phrases. A localized or redesigned challenge may not match those indicators.
+
+3. If driver.quit() fails, the script reports the cleanup error and exits with status 1. The browser's closure cannot be guaranteed when Selenium reports a quit failure.
+
+Test coverage gap
+-----------------
+The behavioral checks used a mocked WebDriver, including cleanup failures, and were not committed as a test suite. Add persistent tests if this script will be maintained or run regularly.
